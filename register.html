@@ -1,0 +1,19 @@
+function login() {
+    var mobile = document.getElementById("loginMobile").value.trim();
+    var password = document.getElementById("loginPassword").value.trim();
+
+    var storedUser = JSON.parse(localStorage.getItem("user"));
+
+    if (!storedUser) {
+        alert("Please register first");
+        return;
+    }
+
+    if (mobile === storedUser.mobile && password === storedUser.password) {
+        alert("Login Successful");
+        window.location.href = "home.html";
+    } else {
+        alert("Invalid mobile or password");
+    }
+}
+<button type="button" onclick="register()">Register</button>
